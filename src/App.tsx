@@ -10,7 +10,7 @@ export default function App() {
   return (
     <div className="px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-prose text-base leading-relaxed sm:text-lg">
-        <Header name={profile.name} headline={profile.headline} />
+        <Header name={profile.name} headline={profile.headline} portraitAlt={profile.portraitAlt} />
         <main>
           <Section id="about" title={profile.headings.about}>
             <p>{profile.about}</p>

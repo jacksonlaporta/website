@@ -18,6 +18,7 @@ export type Project = {
 export type Profile = {
   name: string;
   headline: string;
+  portraitAlt: string;
   headings: {
     about: string;
     work: string;
@@ -34,6 +35,7 @@ export type Profile = {
 export const profile: Profile = {
   name: "Jackson Alves",
   headline: "Full Stack Software Engineer: TypeScript, React, Node.js and AWS",
+  portraitAlt: "Portrait of Jackson Alves",
   headings: {
     about: "About",
     work: "Selected work",

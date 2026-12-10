@@ -43,14 +43,8 @@
   background: #f5bd9e;
 }
 
-a,
-summary {
+a {
   -webkit-tap-highlight-color: transparent;
-}
-
-a,
-summary,
-.button {
   touch-action: manipulation;
 }
 
@@ -269,7 +263,8 @@ h3 {
   padding-block: clamp(3.2rem, 5.6vw, 5.65rem) clamp(3.4rem, 5.7vw, 5.8rem);
 }
 
-.role {
+.role,
+.contribution-label {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -553,7 +548,7 @@ h1 em {
 }
 
 .case-summary,
-.contribution p,
+.contribution-text,
 .note-summary,
 .project-copy > p:not(.eyebrow),
 .education > p:last-child,
@@ -564,61 +559,24 @@ h1 em {
 }
 
 .case-summary,
-.contribution p {
+.contribution-text {
   max-width: 56ch;
 }
 
 .contribution {
-  margin-top: 0.65rem;
+  margin-top: 1.25rem;
 }
 
-.contribution summary {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  width: fit-content;
-  min-height: 2.65rem;
-  font-size: 0.93rem;
-  font-weight: 640;
-  list-style: none;
-  cursor: pointer;
+.contribution-label .rule {
+  width: 1.1rem;
 }
 
-.contribution summary:hover {
-  color: var(--accent);
+.contribution-text {
+  margin-top: 0.4rem;
 }
 
-.contribution summary::-webkit-details-marker {
-  display: none;
-}
-
-.plus {
-  position: relative;
-  display: inline-block;
-  width: 0.83rem;
-  height: 0.83rem;
-  color: var(--accent);
-}
-
-.plus::before,
-.plus::after {
-  content: "";
-  position: absolute;
-  inset: calc(50% - 1px) 0 auto;
-  height: 1.5px;
-  background: currentColor;
-}
-
-.plus::after {
-  transform: rotate(90deg);
-}
-
-.contribution[open] .plus::after {
-  transform: none;
-}
-
-.contribution[open] > p {
-  margin: 0.15rem 0 0.65rem;
+.contribution .actions {
+  margin-top: 0.3rem;
 }
 
 .work-notes {
@@ -679,8 +637,8 @@ h1 em {
 
 .file-stack {
   position: relative;
-  width: 66%;
-  max-width: 18rem;
+  /* Any narrower and each folder covers the label of the one behind it. */
+  width: clamp(13.5rem, 66%, 18rem);
   aspect-ratio: 1.35;
   transform: rotate(-7deg);
 }
@@ -951,6 +909,9 @@ h1 em {
 
   .media-photo,
   .metric-art {
+    /* aspect-ratio turns min-height into a minimum width of 9.8rem × 2.05,
+       wider than the smallest phones; max-width caps it. */
+    max-width: 100%;
     height: auto;
     min-height: 9.8rem;
     aspect-ratio: 2.05;
@@ -978,12 +939,11 @@ h1 em {
   }
 
   .file-art {
-    min-height: 14.5rem;
+    min-height: 17rem;
   }
 
   .file-stack {
-    width: 47%;
-    max-width: 12rem;
+    width: 13.5rem;
   }
 
   .about-grid {

@@ -13,7 +13,7 @@ export function Header({ content, locale }: HeaderProps) {
         {content.skipLink}
       </a>
       <div className="frame masthead-inner">
-        <a className="signature" href="#top" aria-label={person.fullName}>
+        <a className="signature" href="#top">
           <span className="monogram" aria-hidden="true">
             ja<span>.</span>
           </span>

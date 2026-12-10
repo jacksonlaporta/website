@@ -31,7 +31,6 @@ export type PageContent = {
       title: string;
       summary: string;
       contribution: string;
-      appLink: string;
       photoAlt: string;
     };
     vehicleSearch: {

@@ -27,7 +27,6 @@ export const en: PageContent = {
         "I worked on the new iOS and Android apps and their Node.js services, from the first build through the public release in August 2026.",
       contribution:
         "I owned personalisation across the stack, from TypeScript and Express services on AWS Lambda through to the native screens students use.",
-      appLink: "See the app",
       photoAlt: "The illuminated BBC buildings reflected in the water at Salford Quays",
     },
     vehicleSearch: {

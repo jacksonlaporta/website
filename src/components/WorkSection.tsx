@@ -33,7 +33,10 @@ export function WorkSection({ content }: WorkSectionProps) {
           summary={bitesize.summary}
           contributionLabel={content.contributionLabel}
           contribution={bitesize.contribution}
-          link={{ href: urls.bitesizeApp, label: bitesize.appLink }}
+          links={[
+            { href: urls.bitesizeAppStore, label: "App Store" },
+            { href: urls.bitesizeGooglePlay, label: "Google Play" },
+          ]}
         />
         <CaseFile
           art={
@@ -85,10 +88,10 @@ type CaseFileProps = {
   summary: string;
   contributionLabel: string;
   contribution: string;
-  link?: { href: string; label: string };
+  links?: { href: string; label: string }[];
 };
 
-function CaseFile({ art, eyebrow, title, summary, contributionLabel, contribution, link }: CaseFileProps) {
+function CaseFile({ art, eyebrow, title, summary, contributionLabel, contribution, links = [] }: CaseFileProps) {
   return (
     <article className="case-file">
       {art}
@@ -96,18 +99,22 @@ function CaseFile({ art, eyebrow, title, summary, contributionLabel, contributio
         <p className="eyebrow">{eyebrow}</p>
         <h3>{title}</h3>
         <p className="case-summary">{summary}</p>
-        <details className="contribution">
-          <summary>
+        <div className="contribution">
+          <p className="eyebrow contribution-label">
+            <span className="rule" aria-hidden="true"></span>
             {contributionLabel}
-            <span className="plus" aria-hidden="true"></span>
-          </summary>
-          <p>{contribution}</p>
-          {link && (
-            <a href={link.href} className="text-link">
-              {link.label}
-            </a>
+          </p>
+          <p className="contribution-text">{contribution}</p>
+          {links.length > 0 && (
+            <div className="actions">
+              {links.map((link) => (
+                <a key={link.href} href={link.href} className="text-link">
+                  {link.label}
+                </a>
+              ))}
+            </div>
           )}
-        </details>
+        </div>
       </div>
     </article>
   );

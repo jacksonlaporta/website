@@ -22,6 +22,11 @@ export function Hero({ content }: HeroProps) {
           </em>
         </h1>
         <p className="intro">{content.intro}</p>
+        <ul className="highlights">
+          {content.highlights.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
         <div className="actions">
           <a className="button" href="#work">
             {content.exploreWork}

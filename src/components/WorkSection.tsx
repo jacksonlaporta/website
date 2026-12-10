@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import mediaCity from "../assets/media-city.webp";
+import mediaCityLarge from "../assets/media-city-1440.webp";
 import type { PageContent } from "../content";
 import { urls } from "../content/shared";
 import { AccentStop } from "./AccentStop";
@@ -21,7 +22,15 @@ export function WorkSection({ content }: WorkSectionProps) {
         <CaseFile
           art={
             <figure className="media-photo">
-              <img src={mediaCity} width={960} height={686} alt={bitesize.photoAlt} loading="lazy" />
+              <img
+                src={mediaCity}
+                srcSet={`${mediaCity} 960w, ${mediaCityLarge} 1440w`}
+                sizes="(max-width: 43rem) 100vw, 50vw"
+                width={960}
+                height={686}
+                alt={bitesize.photoAlt}
+                loading="lazy"
+              />
               <figcaption>
                 <span className="caption-rule" aria-hidden="true"></span>
                 MediaCity, Salford
@@ -33,10 +42,7 @@ export function WorkSection({ content }: WorkSectionProps) {
           summary={bitesize.summary}
           contributionLabel={content.contributionLabel}
           contribution={bitesize.contribution}
-          links={[
-            { href: urls.bitesizeAppStore, label: "App Store" },
-            { href: urls.bitesizeGooglePlay, label: "Google Play" },
-          ]}
+          link={{ href: urls.bitesizeApp, label: bitesize.appLink }}
         />
         <CaseFile
           art={
@@ -88,10 +94,10 @@ type CaseFileProps = {
   summary: string;
   contributionLabel: string;
   contribution: string;
-  links?: { href: string; label: string }[];
+  link?: { href: string; label: string };
 };
 
-function CaseFile({ art, eyebrow, title, summary, contributionLabel, contribution, links = [] }: CaseFileProps) {
+function CaseFile({ art, eyebrow, title, summary, contributionLabel, contribution, link }: CaseFileProps) {
   return (
     <article className="case-file">
       {art}
@@ -105,14 +111,10 @@ function CaseFile({ art, eyebrow, title, summary, contributionLabel, contributio
             {contributionLabel}
           </p>
           <p className="contribution-text">{contribution}</p>
-          {links.length > 0 && (
-            <div className="actions">
-              {links.map((link) => (
-                <a key={link.href} href={link.href} className="text-link">
-                  {link.label}
-                </a>
-              ))}
-            </div>
+          {link && (
+            <a href={link.href} className="text-link">
+              {link.label}
+            </a>
           )}
         </div>
       </div>

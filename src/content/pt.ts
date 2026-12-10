@@ -13,6 +13,7 @@ export const pt: PageContent = {
     role: "Engenheiro de software full stack",
     intro:
       "Desenvolvo aplicativos e os serviços que os sustentam. Na BBC, ajudei a levar o novo Bitesize do primeiro commit ao lançamento para iOS e Android.",
+    highlights: ["13 anos de experiência", "TypeScript", "React", "Node.js", "AWS"],
     exploreWork: "Conheça meu trabalho",
     getInTouch: "Entre em contato",
     location: "Salford, Reino Unido",
@@ -27,6 +28,7 @@ export const pt: PageContent = {
         "Trabalhei nos novos aplicativos para iOS e Android e nos serviços em Node.js, das primeiras versões ao lançamento público em agosto de 2026.",
       contribution:
         "Fui responsável pela personalização de ponta a ponta, dos serviços em TypeScript e Express no AWS Lambda às telas nativas que os estudantes usam.",
+      appLink: "Baixe o aplicativo",
       photoAlt: "Os prédios iluminados da BBC refletidos na água em Salford Quays",
     },
     vehicleSearch: {

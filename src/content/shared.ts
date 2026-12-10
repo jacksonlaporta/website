@@ -10,8 +10,8 @@ export const urls = {
   github: "https://github.com/jacksonlaporta",
   project: "https://jobs.jacksondallaporta.com/",
   projectSource: "https://github.com/jacksonlaporta/job-application-tracker",
-  bitesizeAppStore: "https://apps.apple.com/gb/app/bbc-bitesize-exam-revision/id1089215244",
-  bitesizeGooglePlay: "https://play.google.com/store/apps/details?id=uk.co.bbc.bitesize",
+  /** The BBC's own page, with download links for every platform. */
+  bitesizeApp: "https://www.bbc.co.uk/bitesize/articles/zgd682p#zh2mywx",
   photoSource: "https://commons.wikimedia.org/wiki/File:BBC_Media_City,_Salford_Quays.jpg",
   photoLicense: "https://creativecommons.org/licenses/by-sa/2.0/",
 };

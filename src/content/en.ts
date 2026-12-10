@@ -13,6 +13,7 @@ export const en: PageContent = {
     role: "Full stack software engineer",
     intro:
       "I build mobile apps and the services behind them. At the BBC, I helped take the new Bitesize app from its first commit to its launch on iOS and Android.",
+    highlights: ["13 years of experience", "TypeScript", "React", "Node.js", "AWS"],
     exploreWork: "Explore my work",
     getInTouch: "Get in touch",
     location: "Salford, United Kingdom",
@@ -27,6 +28,7 @@ export const en: PageContent = {
         "I worked on the new iOS and Android apps and their Node.js services, from the first build through the public release in August 2026.",
       contribution:
         "I owned personalisation across the stack, from TypeScript and Express services on AWS Lambda through to the native screens students use.",
+      appLink: "Get the app",
       photoAlt: "The illuminated BBC buildings reflected in the water at Salford Quays",
     },
     vehicleSearch: {

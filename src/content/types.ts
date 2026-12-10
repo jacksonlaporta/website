@@ -19,6 +19,8 @@ export type PageContent = {
   hero: {
     role: string;
     intro: string;
+    /** Years of experience and core technologies, shown as one line under the intro. */
+    highlights: string[];
     exploreWork: string;
     getInTouch: string;
     location: string;
@@ -31,6 +33,7 @@ export type PageContent = {
       title: string;
       summary: string;
       contribution: string;
+      appLink: string;
       photoAlt: string;
     };
     vehicleSearch: {

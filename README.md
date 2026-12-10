@@ -1,10 +1,17 @@
 # Jackson Dalla Porta Alves - website
 
-Source code of my personal website at https://jacksondallaporta.com: a single page built with React, TypeScript, Tailwind CSS and Vite, with the text in `src/content/profile.ts`.
+Source code of my personal website at https://jacksondallaporta.com: a single page in English (`/`) and Brazilian Portuguese (`/pt/`), built with React, TypeScript and Vite.
+
+React only runs at build time. A small plugin in `vite.config.ts` renders `src/render.ts` into each HTML file (`index.html` for English, `pt/index.html` for Portuguese), so the published site is plain HTML and CSS with no JavaScript.
+
+- Text: `src/content/en.ts` and `src/content/pt.ts`, with links and other details shared by both languages in `src/content/shared.ts`.
+- Page title, description and other metadata: the `<head>` of each HTML file.
+- Styles: `src/index.css`, on top of Tailwind CSS's preflight reset.
+- Images: the portrait is in `public/images/` so its address stays fixed; the MediaCity photo is in `src/assets/`.
 
 ## Run locally
 
-With Node.js 24 (see `.nvmrc`), run `npm install`, then `npm run dev`.
+With Node.js 24 (see `.nvmrc`), run `npm install`, then `npm run dev`. The page reloads when you change a file in `src/`.
 
 ## Build and preview
 
@@ -13,3 +20,7 @@ With Node.js 24 (see `.nvmrc`), run `npm install`, then `npm run dev`.
 ## Publishing
 
 Every push to `main` runs `.github/workflows/pages.yml`, which lints, builds and publishes `dist/` to GitHub Pages. Pull requests are checked by `.github/workflows/ci.yml`.
+
+## Credits
+
+Fonts: Instrument Sans and Instrument Serif, under the SIL Open Font License. Photo of MediaCity, Salford: RussellHarryLee, CC BY-SA 2.0, via Wikimedia Commons.

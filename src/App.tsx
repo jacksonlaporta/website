@@ -1,33 +1,26 @@
-import { profile } from "./content/profile";
+import type { PageContent } from "./content";
+import { AboutSection } from "./components/AboutSection";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
-import { LinkList } from "./components/LinkList";
-import { ProjectSummary } from "./components/ProjectSummary";
-import { Section } from "./components/Section";
-import { WorkList } from "./components/WorkList";
+import { Hero } from "./components/Hero";
+import { ProjectFeature } from "./components/ProjectFeature";
+import { WorkSection } from "./components/WorkSection";
 
-export default function App() {
+type AppProps = {
+  content: PageContent;
+};
+
+export function App({ content }: AppProps) {
   return (
-    <div className="px-6 py-16 sm:py-24">
-      <div className="mx-auto max-w-prose text-base leading-relaxed sm:text-lg">
-        <Header name={profile.name} headline={profile.headline} portraitAlt={profile.portraitAlt} />
-        <main>
-          <Section id="about" title={profile.headings.about}>
-            <p>{profile.about}</p>
-          </Section>
-          <Section id="work" title={profile.headings.work}>
-            <WorkList items={profile.work} />
-          </Section>
-          <Section id="project" title={profile.headings.project}>
-            <ProjectSummary project={profile.project} />
-          </Section>
-          <Section id="links" title={profile.headings.links}>
-            <p>{profile.contact}</p>
-            <LinkList links={profile.links} />
-          </Section>
-        </main>
-        <Footer name={profile.name} />
-      </div>
-    </div>
+    <>
+      <Header content={content.header} locale={content.locale} />
+      <main id="main" tabIndex={-1} className="frame">
+        <Hero content={content.hero} />
+        <WorkSection content={content.work} />
+        <ProjectFeature content={content.project} />
+        <AboutSection content={content.about} />
+      </main>
+      <Footer content={content.footer} />
+    </>
   );
 }

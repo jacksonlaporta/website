@@ -1,53 +1,61 @@
 <!doctype html>
 <html lang="en-GB">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>Page not found | Jackson Dalla Porta Alves</title>
     <style>
-      body {
-        margin: 0;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 1.125rem;
-        line-height: 1.625;
-        background: #fafaf9;
-        color: #1c1917;
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        background: #f8f8f4;
+        color: #202723;
       }
       main {
-        max-width: 65ch;
-        margin: 0 auto;
-        padding: 6rem 1.5rem;
+        max-width: 38rem;
+        margin: 15vh auto;
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 7vw, 4.5rem);
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+      h1 span {
+        color: #a9402c;
       }
       a {
-        color: #005f5a;
-        text-underline-offset: 4px;
-      }
-      a:hover {
-        text-decoration-thickness: 2px;
+        color: inherit;
+        text-underline-offset: 0.25em;
       }
       a:focus-visible {
-        outline: 2px solid #005f5a;
-        outline-offset: 2px;
-        border-radius: 2px;
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
       }
       @media (prefers-color-scheme: dark) {
-        body {
-          background: #0c0a09;
-          color: #e7e5e4;
+        :root {
+          background: #19211d;
+          color: #f2f3ea;
         }
-        a {
-          color: #46ecd5;
-        }
-        a:focus-visible {
-          outline-color: #46ecd5;
+        h1 span {
+          color: #f59674;
         }
       }
     </style>
   </head>
   <body>
     <main>
-      <p>There is nothing at this address. <a href="/">Go to the home page</a>.</p>
+      <p>Jackson Dalla Porta Alves</p>
+      <h1>Page not found<span>.</span></h1>
+      <nav aria-label="Portfolio">
+        <a href="/">Home</a><a href="/pt/" lang="pt-BR">Início em português</a>
+      </nav>
     </main>
   </body>
 </html>

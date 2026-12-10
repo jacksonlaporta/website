@@ -43,7 +43,7 @@ export const profile: Profile = {
     links: "Links",
   },
   about:
-    "I am a full stack software engineer with over 12 years of experience, strongest in TypeScript, Node.js and React. I spent over four years at the BBC working on web and mobile apps used by millions, most recently the rebuild of the BBC Bitesize app for iOS and Android and the Node.js services behind it.",
+    "I am a full stack software engineer with 13 years of experience, strongest in TypeScript, Node.js and React. I spent over four years at the BBC working on web and mobile apps used by millions, most recently the rebuild of the BBC Bitesize app for iOS and Android and the Node.js services behind it.",
   work: [
     {
       title: "BBC Bitesize, 2024 to 2026",

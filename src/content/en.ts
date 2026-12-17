@@ -93,6 +93,7 @@ export const en: PageContent = {
     text: "I’d like to use Google Analytics to count visits and see how people find this page. It sets cookies and shares visit data with Google. You can change your choice at any time from the footer.",
     policyLink: "How Google uses this data",
     policyHref: "https://policies.google.com/technologies/partner-sites?hl=en-GB",
+    newTab: "(opens in a new tab)",
     accept: "Accept",
     reject: "Reject",
   },

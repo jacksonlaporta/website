@@ -20,7 +20,11 @@ export function ConsentBanner({ content }: ConsentBannerProps) {
         {content.heading}
       </h2>
       <p>
-        {content.text} <a href={content.policyHref}>{content.policyLink}</a>
+        {content.text}{" "}
+        <a href={content.policyHref} target="_blank" rel="noopener noreferrer">
+          {content.policyLink}
+          <span className="visually-hidden"> {content.newTab}</span>
+        </a>
       </p>
       <div className="actions">
         <button type="button" className="button" data-consent="granted">

@@ -74,6 +74,7 @@ export type PageContent = {
     text: string;
     policyLink: string;
     policyHref: string;
+    newTab: string;
     accept: string;
     reject: string;
   };

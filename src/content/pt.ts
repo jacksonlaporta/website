@@ -93,6 +93,7 @@ export const pt: PageContent = {
     text: "Gostaria de usar o Google Analytics para contar as visitas e saber como as pessoas chegam a esta página. Ele grava cookies e compartilha dados da visita com o Google. Você pode mudar sua escolha quando quiser, pelo rodapé.",
     policyLink: "Como o Google usa esses dados",
     policyHref: "https://policies.google.com/technologies/partner-sites?hl=pt-BR",
+    newTab: "(abre em uma nova aba)",
     accept: "Aceitar",
     reject: "Recusar",
   },

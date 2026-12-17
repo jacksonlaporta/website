@@ -5,10 +5,6 @@ import tailwindcss from "@tailwindcss/vite";
 
 const root = import.meta.dirname;
 
-/**
- * Replaces `<!-- page:LOCALE -->` in each HTML file with the page rendered by
- * src/render.ts, so the site ships as static HTML and CSS with no JavaScript.
- */
 function prerender(): Plugin {
   const outlet = /<!--\s*page:(\w+)\s*-->/;
   const sourceDir = normalizePath(resolve(root, "src")) + "/";
@@ -16,7 +12,6 @@ function prerender(): Plugin {
   return {
     name: "prerender",
     transformIndexHtml: {
-      // Before Vite processes the HTML, so the image URLs in the page get built too.
       order: "pre",
       async handler(html) {
         const locale = outlet.exec(html)?.[1];
@@ -29,7 +24,6 @@ function prerender(): Plugin {
         return html.replace(outlet, () => page);
       },
     },
-    // The page's modules never reach the browser, so reload it when one changes.
     hotUpdate({ file }) {
       if (this.environment.name === "client" && file.startsWith(sourceDir) && /\.tsx?$/.test(file)) {
         this.environment.hot.send({ type: "full-reload" });
@@ -43,6 +37,7 @@ export default defineConfig({
   base: "./",
   plugins: [prerender(), react(), tailwindcss()],
   build: {
+    modulePreload: { polyfill: false },
     rolldownOptions: {
       input: {
         en: resolve(root, "index.html"),

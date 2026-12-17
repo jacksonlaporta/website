@@ -38,8 +38,6 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Smooth scrolling for the menu links, and a crossfade between the English and
-   Portuguese pages instead of a hard cut. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -83,8 +81,6 @@ h3 {
   width: min(100% - clamp(2.5rem, 9vw, 9rem), 76rem);
   margin-inline: auto;
 }
-
-/* Masthead */
 
 .masthead {
   border-bottom: 1px solid var(--line);
@@ -201,8 +197,6 @@ h3 {
   transform: none;
 }
 
-/* Shared type and controls */
-
 .eyebrow,
 .highlights,
 .portrait figcaption,
@@ -266,8 +260,6 @@ h3 {
   text-decoration-thickness: 2px;
 }
 
-/* Hero */
-
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.52fr) minmax(0, 0.87fr);
@@ -330,7 +322,6 @@ h1 em {
 }
 
 .highlights li:not(:last-child)::after {
-  /* The second value hides the dot from screen readers where supported. */
   content: "·";
   content: "·" / "";
   margin-left: 0.6em;
@@ -407,8 +398,6 @@ h1 em {
   background: var(--accent);
 }
 
-/* Sections */
-
 .section-block {
   padding-top: clamp(2.3rem, 3.9vw, 3.65rem);
   border-top: 1px solid var(--line);
@@ -426,8 +415,6 @@ h1 em {
   margin-bottom: clamp(1.6rem, 2.7vw, 2.35rem);
   font-size: clamp(2.65rem, 4.7vw, 4.5rem);
 }
-
-/* Selected work */
 
 .case-grid {
   display: grid;
@@ -630,8 +617,6 @@ h1 em {
   font-size: clamp(1.5rem, 2.15vw, 2rem);
 }
 
-/* Personal project */
-
 .project-feature {
   display: grid;
   grid-template-columns: 1.25fr 0.9fr;
@@ -670,7 +655,6 @@ h1 em {
 
 .file-stack {
   position: relative;
-  /* Any narrower and each folder covers the label of the one behind it. */
   width: clamp(13.5rem, 66%, 18rem);
   aspect-ratio: 1.35;
   transform: rotate(-7deg);
@@ -737,8 +721,6 @@ h1 em {
   color: #f0f3e5;
 }
 
-/* About */
-
 .about-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -757,8 +739,6 @@ h1 em {
   margin: 0.8rem 0 0.52rem;
   font-size: 1.55rem;
 }
-
-/* Footer */
 
 .footer {
   --ink: #f7f6ed;
@@ -805,15 +785,66 @@ h1 em {
   gap: 0.3rem 0.75rem;
 }
 
-.colophon a {
+.colophon a,
+.colophon button {
   text-underline-offset: 0.22em;
 }
 
-.colophon a:hover {
+.colophon a:hover,
+.colophon button:hover {
   text-decoration: underline;
 }
 
-/* Dark mode */
+.colophon button {
+  cursor: pointer;
+}
+
+.consent {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 20;
+  width: min(100% - 2rem, 27rem);
+  padding: 1.3rem 1.4rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.23rem;
+  background: var(--paper);
+  box-shadow: 0 0.9rem 2.6rem #0f1a1433;
+}
+
+.consent h2 {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.consent p {
+  margin-top: 0.5rem;
+  color: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.consent p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+.consent p a:hover {
+  color: var(--accent);
+}
+
+.consent .actions {
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.consent .button {
+  flex: 1;
+  cursor: pointer;
+}
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -838,8 +869,6 @@ h1 em {
     background: #111a15;
   }
 }
-
-/* Responsive */
 
 @media (width <= 56rem) {
   .masthead-inner {
@@ -942,8 +971,6 @@ h1 em {
 
   .media-photo,
   .metric-art {
-    /* aspect-ratio turns min-height into a minimum width of 9.8rem × 2.05,
-       wider than the smallest phones; max-width caps it. */
     max-width: 100%;
     height: auto;
     min-height: 9.8rem;

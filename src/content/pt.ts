@@ -86,5 +86,14 @@ export const pt: PageContent = {
     github: "Perfil no GitHub",
     photoCredit: "Créditos da foto · RussellHarryLee",
     backToTop: "Voltar ao início",
+    cookieSettings: "Preferências de cookies",
+  },
+  consent: {
+    heading: "Cookies",
+    text: "Gostaria de usar o Google Analytics para contar as visitas e saber como as pessoas chegam a esta página. Ele grava cookies e compartilha dados da visita com o Google. Você pode mudar sua escolha quando quiser, pelo rodapé.",
+    policyLink: "Como o Google usa esses dados",
+    policyHref: "https://policies.google.com/technologies/partner-sites?hl=pt-BR",
+    accept: "Aceitar",
+    reject: "Recusar",
   },
 };

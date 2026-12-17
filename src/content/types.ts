@@ -13,13 +13,11 @@ export type PageContent = {
     navLabel: string;
     nav: { work: string; project: string; about: string; contact: string };
     languageLabel: string;
-    /** Links to each language's page, relative to this page. */
     languageHrefs: Record<Locale, string>;
   };
   hero: {
     role: string;
     intro: string;
-    /** Years of experience and core technologies, shown as one line under the intro. */
     highlights: string[];
     exploreWork: string;
     getInTouch: string;
@@ -55,7 +53,6 @@ export type PageContent = {
     stack: string;
     visit: string;
     source: string;
-    /** The four folder labels in the illustration, from first to last stage. */
     stages: [string, string, string, string];
   };
   about: {
@@ -70,5 +67,14 @@ export type PageContent = {
     github: string;
     photoCredit: string;
     backToTop: string;
+    cookieSettings: string;
+  };
+  consent: {
+    heading: string;
+    text: string;
+    policyLink: string;
+    policyHref: string;
+    accept: string;
+    reject: string;
   };
 };

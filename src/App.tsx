@@ -1,5 +1,6 @@
 import type { PageContent } from "./content";
 import { AboutSection } from "./components/AboutSection";
+import { ConsentBanner } from "./components/ConsentBanner";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -21,6 +22,7 @@ export function App({ content }: AppProps) {
         <AboutSection content={content.about} />
       </main>
       <Footer content={content.footer} />
+      <ConsentBanner content={content.consent} />
     </>
   );
 }

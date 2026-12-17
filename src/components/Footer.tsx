@@ -1,12 +1,11 @@
 import type { PageContent } from "../content";
-import { person, urls } from "../content/shared";
+import { analytics, person, urls } from "../content/shared";
 import { AccentStop } from "./AccentStop";
 
 type FooterProps = {
   content: PageContent["footer"];
 };
 
-// The page is rendered at build time, so this is the year of the last build.
 const year = new Date().getFullYear();
 
 export function Footer({ content }: FooterProps) {
@@ -39,6 +38,11 @@ export function Footer({ content }: FooterProps) {
             <a href={urls.photoLicense} hrefLang="en">
               CC BY-SA 2.0
             </a>
+            {analytics.measurementId && (
+              <button type="button" data-consent-open hidden>
+                {content.cookieSettings}
+              </button>
+            )}
           </div>
           <a href="#top">{content.backToTop}</a>
         </div>

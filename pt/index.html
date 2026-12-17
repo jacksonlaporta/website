@@ -25,14 +25,28 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Jackson Dalla Porta Alves",
-        "url": "https://jacksondallaporta.com/",
-        "jobTitle": "Engenheiro de software full stack",
-        "image": "https://jacksondallaporta.com/images/jackson-dalla-porta.jpg",
-        "sameAs": [
-          "https://www.linkedin.com/in/jacksondallaporta/",
-          "https://github.com/jacksonlaporta"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://jacksondallaporta.com/#website",
+            "name": "Jackson Dalla Porta Alves",
+            "alternateName": "Jackson Alves",
+            "url": "https://jacksondallaporta.com/",
+            "inLanguage": ["en-GB", "pt-BR"],
+            "publisher": { "@id": "https://jacksondallaporta.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://jacksondallaporta.com/#person",
+            "name": "Jackson Dalla Porta Alves",
+            "url": "https://jacksondallaporta.com/",
+            "jobTitle": "Engenheiro de software full stack",
+            "image": "https://jacksondallaporta.com/images/jackson-dalla-porta.jpg",
+            "sameAs": [
+              "https://www.linkedin.com/in/jacksondallaporta/",
+              "https://github.com/jacksonlaporta"
+            ]
+          }
         ]
       }
     </script>
